@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>One Click Love ❤️</title>
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:linear-gradient(135deg,#ffd1dc,#ff9ecb);
+  font-family:'Poppins',sans-serif;
+  overflow:hidden;
+}
+
+/* HEART */
+.heart-screen{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:10px;
+}
+.heart{
+  font-size:90px;
+  cursor:pointer;
+  animation:pulse 1.2s infinite;
+}
+@keyframes pulse{
+  0%{transform:scale(1)}
+  50%{transform:scale(1.2)}
+  100%{transform:scale(1)}
+}
+
+/* DECK */
+.deck{
+  position:relative;
+  width:320px;
+  height:420px;
+  display:none;
+}
+
+/* CARDS */
+.card{
+  position:absolute;
+  inset:0;
+  background:linear-gradient(135deg,#ff2f74,#ff6fa5);
+  border-radius:22px;
+  box-shadow:0 20px 40px rgba(255,47,116,.45);
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  color:#fff;
+  text-align:center;
+  padding:25px;
+  cursor:grab;
+  user-select:none;
+  transition:.3s;
+}
+
+.card:nth-child(1){transform:rotate(-7deg)}
+.card:nth-child(2){transform:rotate(6deg)}
+.card:nth-child(3){transform:rotate(-4deg)}
+.card:nth-child(4){transform:rotate(8deg)}
+
+.card p{font-size:15px;line-height:1.6}
+
+/* LOTTERY */
+.lottery,.final{
+  display:none;
+  position:absolute;
+  inset:0;
+  border-radius:22px;
+  text-align:center;
+  padding:25px;
+  color:#fff;
+  animation:fadeIn 1s;
+}
+.lottery{
+  background:linear-gradient(135deg,#111,#222);
+}
+.final{
+  background:linear-gradient(135deg,#000,#1a1a1a);
+  box-shadow:0 30px 70px rgba(255,47,116,.8);
+}
+.lottery button{
+  margin-top:15px;
+  padding:10px 24px;
+  border:none;
+  border-radius:25px;
+  background:#ff2f74;
+  color:#fff;
+  cursor:pointer;
+}
+
+@keyframes fadeIn{
+  from{opacity:0;transform:scale(.9)}
+  to{opacity:1;transform:scale(1)}
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEART -->
+<div class="heart-screen" id="heartScreen">
+  <div class="heart" id="heart">❤️</div>
+  <div style="color:#ff2f74;font-size:14px">Tap the heart</div>
+</div>
+
+<!-- DECK -->
+<div class="deck" id="deck">
+
+  <div class="card"><p>You stay on my mind longer than you should.</p></div>
+  <div class="card"><p>Your presence changes my breathing.</p></div>
+  <div class="card"><p>I don’t crave attention. I crave you.</p></div>
+  <div class="card"><p>Swipe this… destiny waits.</p></div>
+
+  <!-- LOTTERY -->
+  <div class="lottery" id="lottery">
+    <h2>🎟️ Love Lottery</h2>
+    <p>You unlocked something rare.</p>
+    <button onclick="claim()">Claim Ticket 💎</button>
+  </div>
+
+  <!-- FINAL -->
+  <div class="final" id="final">
+    <h2>🔥 Final Truth</h2>
+    <p>
+      You don’t just attract me, you pull me in.
+      Your confidence excites me,
+      your closeness weakens me,
+      and your presence feels addictive.
+      If desire had a name,
+      it would sound exactly like yours.
+    </p>
+  </div>
+
+</div>
+
+<script>
+/* ONE CLICK START */
+document.getElementById("heart").addEventListener("click",()=>{
+  document.getElementById("heartScreen").style.display="none";
+  document.getElementById("deck").style.display="block";
+});
+
+/* SWIPE */
+let cards=[...document.querySelectorAll(".card")];
+let gone=0;
+const lottery=document.getElementById("lottery");
+
+cards.forEach(card=>{
+  let sx=0,cx=0,drag=false;
+
+  card.addEventListener("pointerdown",e=>{
+    drag=true;sx=e.clientX;card.style.transition="none";
+  });
+  window.addEventListener("pointermove",e=>{
+    if(!drag)return;
+    cx=e.clientX-sx;
+    card.style.transform=`translateX(${cx}px) rotate(${cx/10}deg)`;
+  });
+  window.addEventListener("pointerup",()=>{
+    if(!drag)return;
+    drag=false;
+    if(Math.abs(cx)>120){
+      card.style.transition=".4s";
+      card.style.transform=`translateX(${cx>0?600:-600}px) rotate(30deg)`;
+      card.style.opacity="0";
+      gone++;
+      setTimeout(()=>card.remove(),300);
+      if(gone===4) lottery.style.display="block";
+    }else card.style.transform="";
+  });
+});
+
+/* CLAIM */
+function claim(){
+  document.getElementById("lottery").style.display="none";
+  document.getElementById("final").style.display="block";
+}
+</script>
+
+</body>
+</html>
